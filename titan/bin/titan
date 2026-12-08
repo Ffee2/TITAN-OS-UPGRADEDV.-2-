@@ -10,7 +10,7 @@ export TITAN_ROOT
 for f in performance/perf battery/battery storage/storage network/basic security/basic; do
   . "$TITAN_ROOT/core/$f.sh"
 done
-for f in system perf device; do
+for f in system perf device desktop; do
   . "$TITAN_ROOT/titan/commands/$f.sh"
 done
 
@@ -23,6 +23,10 @@ Usage: titan COMMAND [OPTIONS]
   info               system overview
   enter              enter isolated TITAN Debian environment
   rootfs             enter TITAN RootFS
+  desktop            desktop manager (list, info, setup, start, stop, status)
+  components         OS architecture & kernel tree (list, kernel, audit)
+  iso                build or stage Debian/Arch PC Live ISO
+  hardware           hardware, firmware & DRM detection
   status             quick health snapshot
   monitor            live view  [-i SECONDS] [--once]
   performance        performance summary  [profile [NAME]]
@@ -45,7 +49,7 @@ USAGE
 titan_native_cmd() {
   local native="$TITAN_ROOT/build/titan-native"
   case "${1:-}" in
-    info|cpu|memory|storage|network|processes|battery) ;;
+    info|cpu|memory|storage|network|processes|battery|hardware) ;;
     *) return 1 ;;
   esac
   [ "$#" -eq 1 ] || return 1
@@ -57,15 +61,15 @@ cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   help|-h|--help) titan_usage ;;
   --version|version) echo "titan $TITAN_VERSION ($TITAN_NAME, created by $TITAN_AUTHOR)" ;;
-  info|battery|storage|memory|cpu|processes|network)
+  info|battery|storage|memory|cpu|processes|network|hardware)
     if ! titan_native_cmd "$cmd" "$@"; then "titan_cmd_$cmd" "$@"; fi ;;
-  status|monitor|performance|thermal|gpu|security|logs|doctor)
+  status|monitor|performance|thermal|gpu|security|logs|doctor|desktop|components|iso)
     "titan_cmd_$cmd" "$@" ;;
   enter|rootfs)
     if ! command -v proot-distro >/dev/null 2>&1; then
       die "proot-distro is not installed"
     fi
-    exec proot-distro login --isolated titan
+    exec proot-distro login --shared-tmp --isolated titan
     ;;
   *) die "unknown command: $cmd (see 'titan --help')" ;;
 esac

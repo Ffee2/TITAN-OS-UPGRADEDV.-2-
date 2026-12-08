@@ -70,7 +70,7 @@ _titan_complete() {
     local cur
     cur="${COMP_WORDS[COMP_CWORD]}"
 
-    local commands="info status monitor performance battery thermal storage memory cpu gpu processes security network logs doctor"
+    local commands="info enter rootfs desktop components iso hardware status monitor performance battery thermal storage memory cpu gpu processes security network logs doctor"
 
     if [[ "$COMP_CWORD" -eq 1 ]]; then
         COMPREPLY=( $(compgen -W "$commands --help --version" -- "$cur") )
@@ -79,6 +79,7 @@ _titan_complete() {
     fi
 }
 complete -F _titan_complete titan
+complete -F _titan_complete tit
 EOF
 
 # Manual page: ti.

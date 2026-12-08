@@ -12,7 +12,7 @@ export TITAN_ROOT
 . "$TITAN_ROOT/ti/backend/history.sh"
 . "$TITAN_ROOT/ti/backend/repo.sh"
 
-TI_VERSION="0.2.0"
+TI_VERSION="0.3.0"
 
 usage() {
   cat <<USAGE

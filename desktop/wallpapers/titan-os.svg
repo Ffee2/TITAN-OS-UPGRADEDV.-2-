@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070910"/>
+      <stop offset="50%" stop-color="#0f1322"/>
+      <stop offset="100%" stop-color="#141026"/>
+    </linearGradient>
+    <radialGradient id="glowPurple" cx="35%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="70%" cy="65%" r="40%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowPurple)"/>
+  <rect width="1920" height="1080" fill="url(#glowCyan)"/>
+  <polygon points="960,260 1120,440 1070,740 960,820 850,740 800,440" fill="none" stroke="url(#accent)" stroke-width="5" opacity="0.8"/>
+  <polygon points="960,310 1075,450 1038,700 960,765 882,700 845,450" fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.5"/>
+  <text x="960" y="900" text-anchor="middle" fill="#e5e7eb" font-family="sans-serif" font-size="48" font-weight="bold" letter-spacing="14">TITAN OS</text>
+  <text x="960" y="948" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="20" letter-spacing="6">BUILD  EXPLORE  IMPROVE</text>
+</svg>

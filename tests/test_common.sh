@@ -2,6 +2,7 @@
 # Path: tests/test_common.sh
 # Run from the project root: bash tests/test_common.sh
 set -u
+TITAN_STATE_DIR="$(mktemp -d)"; export TITAN_STATE_DIR
 . "$(dirname "${BASH_SOURCE[0]}")/../core/lib/common.sh"
 pass=0; fail=0
 check() {  # check "name" command...
@@ -22,4 +23,5 @@ check "confirm honors -y flag"  bash -c '. core/lib/common.sh; TITAN_ASSUME_YES=
 tmp=$(mktemp); echo data >"$tmp"
 check "backup creates copy"     bash -c ". core/lib/common.sh; titan_backup_file '$tmp' && ls '$tmp'.titan-bak.*"
 rm -f "$tmp" "$tmp".titan-bak.*
+rm -rf "$TITAN_STATE_DIR"
 echo "passed: $pass failed: $fail"; [ "$fail" -eq 0 ]

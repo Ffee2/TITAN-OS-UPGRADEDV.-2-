@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Path: desktop/settings/titan-session
+# Launches any installed TITAN OS desktop environment or window manager.
+set -euo pipefail
+
+DE="${1:-${TITAN_DEFAULT_DESKTOP:-}}"
+if [ -z "$DE" ] && [ -r /etc/titan-os/desktop.conf ]; then
+    # shellcheck disable=SC1091
+    . /etc/titan-os/desktop.conf
+    DE="${TITAN_DEFAULT_DESKTOP:-xfce}"
+fi
+DE="${DE:-xfce}"
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+TITAN_ROOT="${TITAN_ROOT:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
+
+apply_themes() {
+    mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/i3" "$HOME/.config/openbox"
+    if [ -r "$TITAN_ROOT/desktop/themes/titan-dark.Xresources" ]; then
+        cp -f "$TITAN_ROOT/desktop/themes/titan-dark.Xresources" "$HOME/.Xresources"
+        command -v xrdb >/dev/null 2>&1 && xrdb -merge "$HOME/.Xresources" || true
+    fi
+    if [ -r "$TITAN_ROOT/desktop/themes/gtk-settings.ini" ] && [ ! -e "$HOME/.config/gtk-3.0/settings.ini" ]; then
+        cp -f "$TITAN_ROOT/desktop/themes/gtk-settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+    fi
+    if [ -r "$TITAN_ROOT/desktop/themes/i3-titan.conf" ] && [ ! -e "$HOME/.config/i3/config" ]; then
+        cp -f "$TITAN_ROOT/desktop/themes/i3-titan.conf" "$HOME/.config/i3/config"
+    fi
+    if [ -r "$TITAN_ROOT/desktop/themes/openbox-autostart.sh" ] && [ ! -e "$HOME/.config/openbox/autostart" ]; then
+        cp -f "$TITAN_ROOT/desktop/themes/openbox-autostart.sh" "$HOME/.config/openbox/autostart"
+        chmod +x "$HOME/.config/openbox/autostart"
+    fi
+}
+
+pick_installed_fallback() {
+    local candidate
+    for candidate in xfce4-session startlxqt i3 openbox-session gnome-session startplasma-x11 cinnamon-session sway mutter; do
+        if command -v "$candidate" >/dev/null 2>&1; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+apply_themes
+export LIBGL_ALWAYS_SOFTWARE="${LIBGL_ALWAYS_SOFTWARE:-1}"
+export GALLIUM_DRIVER="${GALLIUM_DRIVER:-llvmpipe}"
+export XDG_CURRENT_DESKTOP="TITAN-${DE}"
+
+cmd=""
+case "$DE" in
+    xfce|xfce4)     cmd="startxfce4" ;;
+    lxqt)           cmd="startlxqt" ;;
+    i3|i3wm)        cmd="i3" ;;
+    openbox)        cmd="openbox-session" ;;
+    gnome)          cmd="gnome-session" ;;
+    kde|plasma)     cmd="startplasma-x11" ;;
+    cinnamon)       cmd="cinnamon-session" ;;
+    sway)           cmd="sway" ;;
+    mutter)         cmd="mutter --x11 --replace" ;;
+    *)
+        echo "[titan-session] Unknown desktop '$DE'. Supported: xfce lxqt i3 openbox gnome kde cinnamon sway mutter" >&2
+        exit 1
+        ;;
+esac
+
+bin="${cmd%% *}"
+if ! command -v "$bin" >/dev/null 2>&1; then
+    echo "[titan-session] '$bin' is not installed." >&2
+    if fallback=$(pick_installed_fallback); then
+        echo "[titan-session] Falling back to installed session: $fallback" >&2
+        cmd="$fallback"
+    else
+        echo "[titan-session] No desktop environment installed. Run: titan desktop setup $DE" >&2
+        exit 1
+    fi
+fi
+
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-launch >/dev/null 2>&1; then
+    exec dbus-launch --exit-with-session $cmd
+fi
+exec $cmd

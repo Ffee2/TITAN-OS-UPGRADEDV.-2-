@@ -1,42 +1,63 @@
-# TITAN OS - Requirements
+# TITAN OS — System & Platform Requirements
 
-## Android (Termux)
-- Android device with Termux installed
+> **Version:** `0.3.0` · **Repository:** `https://github.com/Ffee2/TITAN-OS-UPGRADEDV.-2-`
+
+---
+
+## 1. Android (Termux + ARM64 PRoot)
+
+### Minimum Requirements (CLI + Native C11 Engine)
+- Android device with **Termux** (F-Droid / GitHub build recommended)
+- Architecture: `aarch64` (`arm64`), `armhf`, or `x86_64`
 - Internet connection
-- Git for downloading the project
-- Clang and Make only if building the native C engine
+- Packages: `git`, `clang`, `make`, `fastfetch`, `tar`
 
-Install dependencies:
-```bash
-pkg update -y && pkg install git clang make -y
-```
+### Additional Requirements (PRoot Linux + Graphical Desktop)
+- `proot-distro` (ARM64 Debian 13 Trixie container, ~1.1–2.0 GB storage)
+- ~250–600 MB extra storage depending on desktop choice (`xfce`, `lxqt`, `i3`, `openbox`, `gnome`, `kde`, `cinnamon`, `sway`, `mutter`)
+- Graphical viewer:
+  - **Browser (noVNC, default):** Any modern mobile browser at `http://127.0.0.1:6080/vnc.html`
+  - **VNC Client:** Any VNC app connecting to `127.0.0.1:5901`
+  - **Termux:X11 (optional):** Termux:X11 Android app + `pkg install x11-repo && pkg install termux-x11-nightly`
 
-Install TITAN OS:
+### Quick Install
 ```bash
-git clone https://github.com/Ffee2/TITAN-OS-.git
-cd TITAN-OS-
+pkg update -y && pkg install -y git clang make proot-distro fastfetch tar
+git clone https://github.com/Ffee2/TITAN-OS-UPGRADEDV.-2-.git
+cd TITAN-OS-UPGRADEDV.-2-
+make
 bash install-android.sh
+bash fastfetch/install.sh -y
+bash terminal/setup.sh
+bash android/setup.sh --desktop xfce --with-desktop
 ```
 
-## Arch Linux PC
-- Arch Linux or supported Arch-based distribution
-- x86_64 architecture
-- Root privileges
-- Pacman and pacman-conf
-- Configured Pacman repositories
-- Internet connection
+---
 
-Install:
-```bash
-git clone https://github.com/Ffee2/TITAN-OS-.git
-cd TITAN-OS-
-sudo bash install-pc.sh
-```
+## 2. Laptop / PC Linux (Debian, Ubuntu, Arch Linux)
 
-## Debian PRoot
-Debian 13 ARM64 is a development environment. No dedicated Debian installer is currently provided.
+### Native CLI & Desktop Manager Installation
+- **Supported distros:** Debian, Ubuntu (or Debian-based), Arch Linux (or Arch-based)
+- **Architectures:** `x86_64` (`amd64`) or `aarch64` (`arm64`)
+- **Privileges:** `sudo` / root access for system-wide install into `/opt/titan-os` and `/usr/local/bin`
+- **Dependencies:**
+  - Debian / Ubuntu: `git`, `clang` (or `gcc`), `make`, `fastfetch`
+  - Arch Linux: `git`, `clang` (or `gcc`), `make`, `fastfetch`, `pacman` / `pacman-conf`
 
-## Important
-- TITAN OS is a terminal-based software project.
-- It does not replace Android or install a complete PC operating system.
-- No bootable ISO is currently available.
+### Bootable PC Live-ISO Builder (`pc/build-iso.sh`)
+- **Staging manifests (`--prepare-only`):** Works on any host (including Termux) using `titan-native`
+- **Building a Debian Live ISO (`--distro debian`):**
+  - Debian/Ubuntu host as root (`sudo`)
+  - Packages: `live-build`, `debootstrap`, `xorriso`, `squashfs-tools`
+- **Building an Arch Live ISO (`--distro arch`):**
+  - Arch Linux host as root (`sudo`)
+  - Packages: `archiso`, `xorriso`, `squashfs-tools`
+- **Testing Built ISOs in QEMU (`pc/test-qemu.sh`):**
+  - `qemu-system-x86_64` (with optional `/dev/kvm`) or `qemu-system-aarch64`
+
+---
+
+## Important Scope Notes
+
+- **On Android (Termux):** Termux and `proot-distro` share the device's Android Linux kernel (`uname -r` reports the host kernel). TITAN OS never replaces Android's kernel or bootloader.
+- **On PC / Laptop:** Native `install-pc.sh` installs the TITAN OS toolkit onto your Linux system, and `pc/build-iso.sh` builds real bootable Debian or Arch Live ISOs using `live-build` or `archiso`.

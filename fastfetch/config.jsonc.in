@@ -3,11 +3,13 @@
   "logo": {
     "type": "file",
     "source": "@LOGO@",
+    "position": "top",
     "color": { "1": "magenta", "2": "cyan" },
-    "padding": { "right": 3 }
+    "padding": { "top": 1, "bottom": 1 }
   },
   "display": {
-    "color": { "keys": "magenta", "title": "cyan" }
+    "color": { "keys": "magenta", "title": "cyan" },
+    "separator": " : "
   },
   "modules": [
     "title",
@@ -23,6 +25,7 @@
     "terminal",
     "shell",
     "de",
+    "wm",
     "uptime",
     "packages"
   ]

@@ -32,7 +32,4 @@ __pycache__/
 *.bak*
 *.backup*
 /install.sh
-
-# Unfinished scripts
-/android/setup.sh
-/android/launcher.sh
+/report.txt

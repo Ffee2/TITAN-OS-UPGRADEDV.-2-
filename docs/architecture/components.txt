@@ -1,0 +1,342 @@
+LINUX OPERATING SYSTEM
+│
+├── 1. HARDWARE LAYER
+│   │
+│   ├── CPU
+│   │   ├── ALU
+│   │   ├── Control Unit
+│   │   ├── Registers
+│   │   ├── Cache (L1, L2, L3)
+│   │   ├── MMU
+│   │   ├── FPU
+│   │   ├── Interrupt Controller
+│   │   └── CPU Cores
+│   │
+│   ├── Memory
+│   │   ├── RAM
+│   │   ├── ROM
+│   │   ├── Cache Memory
+│   │   └── Swap Storage
+│   │
+│   ├── Storage
+│   │   ├── HDD
+│   │   ├── SSD
+│   │   ├── NVMe
+│   │   ├── eMMC
+│   │   └── USB Storage
+│   │
+│   ├── Input Devices
+│   │   ├── Keyboard
+│   │   ├── Mouse
+│   │   ├── Touchscreen
+│   │   └── Sensors
+│   │
+│   ├── Output Devices
+│   │   ├── Display
+│   │   ├── GPU
+│   │   ├── Audio
+│   │   └── Printers
+│   │
+│   └── Communication Hardware
+│       ├── Ethernet
+│       ├── Wi-Fi
+│       ├── Bluetooth
+│       ├── UART
+│       ├── SPI
+│       └── I2C
+│
+├── 2. FIRMWARE LAYER
+│   ├── BIOS
+│   ├── UEFI
+│   ├── Device Firmware
+│   ├── ACPI Tables
+│   ├── SMBIOS
+│   └── Device Tree
+│
+├── 3. BOOTLOADER
+│   ├── GRUB
+│   ├── LILO
+│   ├── U-Boot
+│   ├── EFI Boot Manager
+│   ├── Kernel Loader
+│   ├── Initramfs Loader
+│   └── Boot Configuration
+│
+├── 4. LINUX KERNEL
+│   │
+│   ├── 4.1 Kernel Core
+│   │   ├── Kernel Initialization
+│   │   ├── Kernel Configuration
+│   │   ├── Kernel Modules
+│   │   ├── Kernel Threads
+│   │   ├── Kernel Logging
+│   │   ├── Panic Handling
+│   │   └── Kernel Synchronization
+│   │
+│   ├── 4.2 Process Management
+│   │   ├── Process Creation
+│   │   ├── Process Termination
+│   │   ├── Thread Management
+│   │   ├── Process Scheduling
+│   │   ├── Context Switching
+│   │   ├── CPU Affinity
+│   │   ├── Priority Management
+│   │   ├── Real-Time Scheduling
+│   │   ├── Task Management
+│   │   └── Process States
+│   │
+│   ├── 4.3 Memory Management
+│   │   ├── Virtual Memory
+│   │   ├── Physical Memory
+│   │   ├── Page Tables
+│   │   ├── Paging
+│   │   ├── Page Fault Handling
+│   │   ├── Memory Mapping
+│   │   ├── Memory Allocation
+│   │   ├── Slab Allocator
+│   │   ├── SLUB Allocator
+│   │   ├── Page Cache
+│   │   ├── Swap Management
+│   │   ├── NUMA Management
+│   │   ├── Memory Compaction
+│   │   └── OOM Killer
+│   │
+│   ├── 4.4 System Call Interface
+│   │   ├── Process System Calls
+│   │   ├── Memory System Calls
+│   │   ├── File System Calls
+│   │   ├── Network System Calls
+│   │   ├── Signal System Calls
+│   │   ├── Time System Calls
+│   │   └── Security System Calls
+│   │
+│   ├── 4.5 Device Driver Subsystem
+│   │   ├── Character Drivers
+│   │   ├── Block Drivers
+│   │   ├── Network Drivers
+│   │   ├── USB Drivers
+│   │   ├── PCI Drivers
+│   │   ├── GPU Drivers
+│   │   ├── Audio Drivers
+│   │   ├── Input Drivers
+│   │   ├── Storage Drivers
+│   │   ├── I2C Drivers
+│   │   ├── SPI Drivers
+│   │   ├── UART Drivers
+│   │   ├── GPIO Drivers
+│   │   └── Platform Drivers
+│   │
+│   ├── 4.6 Filesystem Subsystem
+│   │   ├── VFS
+│   │   ├── Page Cache Integration
+│   │   ├── Directory Management
+│   │   ├── Inode Management
+│   │   ├── File Descriptors
+│   │   ├── Filesystem Drivers
+│   │   │   ├── EXT4
+│   │   │   ├── XFS
+│   │   │   ├── BTRFS
+│   │   │   ├── F2FS
+│   │   │   ├── FAT
+│   │   │   ├── NTFS
+│   │   │   ├── ISO9660
+│   │   │   ├── NFS
+│   │   │   └── OverlayFS
+│   │   └── Pseudo Filesystems
+│   │       ├── procfs
+│   │       ├── sysfs
+│   │       ├── devtmpfs
+│   │       ├── tmpfs
+│   │       └── cgroupfs
+│   │
+│   ├── 4.7 Networking Subsystem
+│   │   ├── Network Device Layer
+│   │   ├── Ethernet
+│   │   ├── Wi-Fi
+│   │   ├── Network Interfaces
+│   │   ├── Socket Layer
+│   │   ├── TCP
+│   │   ├── UDP
+│   │   ├── IP
+│   │   │   ├── IPv4
+│   │   │   └── IPv6
+│   │   ├── ARP
+│   │   ├── Routing
+│   │   ├── Netfilter
+│   │   ├── Traffic Control
+│   │   ├── Bridge Networking
+│   │   ├── VLAN
+│   │   └── Network Namespaces
+│   │
+│   ├── 4.8 IPC Subsystem
+│   │   ├── Signals
+│   │   ├── Pipes
+│   │   ├── FIFOs
+│   │   ├── Shared Memory
+│   │   ├── Message Queues
+│   │   ├── Semaphores
+│   │   ├── Unix Domain Sockets
+│   │   └── Futexes
+│   │
+│   ├── 4.9 Security Subsystem
+│   │   ├── Linux Security Modules (LSM)
+│   │   ├── SELinux
+│   │   ├── AppArmor
+│   │   ├── Seccomp
+│   │   ├── Linux Capabilities
+│   │   ├── Key Management
+│   │   ├── Kernel Lockdown
+│   │   ├── Integrity Measurement
+│   │   └── Access Control
+│   │
+│   ├── 4.10 Power Management
+│   │   ├── CPU Frequency Scaling
+│   │   ├── CPU Idle Management
+│   │   ├── Suspend
+│   │   ├── Hibernate Support
+│   │   ├── Thermal Management
+│   │   ├── Battery Management
+│   │   └── Runtime Power Management
+│   │
+│   ├── 4.11 Block I/O Subsystem
+│   │   ├── Block Layer
+│   │   ├── I/O Scheduler
+│   │   ├── Bio Layer
+│   │   ├── Request Queue
+│   │   ├── Device Mapper
+│   │   ├── RAID
+│   │   └── Disk I/O
+│   │
+│   ├── 4.12 Virtualization
+│   │   ├── KVM
+│   │   ├── Virtual CPU
+│   │   ├── Virtual Memory
+│   │   ├── Hypervisor Interface
+│   │   └── Virtio
+│   │
+│   ├── 4.13 Interrupt Management
+│   │   ├── Hardware Interrupts
+│   │   ├── Software Interrupts
+│   │   ├── IRQ Management
+│   │   ├── SoftIRQs
+│   │   ├── Tasklets
+│   │   └── Deferred Work
+│   │
+│   ├── 4.14 Time Management
+│   │   ├── System Clock
+│   │   ├── Clock Sources
+│   │   ├── Clock Events
+│   │   ├── Timers
+│   │   ├── High Resolution Timers
+│   │   └── Scheduler Clock
+│   │
+│   ├── 4.15 Architecture-Specific Support
+│   │   ├── x86
+│   │   ├── x86_64
+│   │   ├── ARM
+│   │   ├── ARM64
+│   │   ├── RISC-V
+│   │   ├── MIPS
+│   │   ├── PowerPC
+│   │   └── LoongArch
+│   │
+│   └── 4.16 Kernel Subsystems and Frameworks
+│       ├── Driver Model
+│       ├── Device Tree
+│       ├── Firmware Loader
+│       ├── DMA Management
+│       ├── IOMMU
+│       ├── Regmap
+│       ├── Workqueues
+│       ├── RCU
+│       ├── Locking Framework
+│       ├── Tracing
+│       ├── Performance Events
+│       └── BPF / eBPF
+│
+├── 5. SYSTEM LIBRARIES
+│   ├── glibc
+│   ├── musl
+│   ├── uClibc-ng
+│   ├── libpthread (integrated into modern glibc)
+│   ├── libm
+│   ├── libdl (integrated into modern glibc)
+│   ├── OpenSSL / LibreSSL
+│   ├── zlib
+│   └── libgcc
+│
+├── 6. INIT SYSTEM
+│   ├── systemd
+│   ├── SysVinit
+│   ├── OpenRC
+│   ├── BusyBox init
+│   ├── Service Management
+│   ├── Runlevels / Targets
+│   └── Startup Scripts
+│
+├── 7. SYSTEM SERVICES
+│   ├── udev
+│   ├── D-Bus
+│   ├── NetworkManager
+│   ├── systemd-logind
+│   ├── systemd-journald
+│   ├── Cron
+│   ├── SSH
+│   ├── DNS Resolver
+│   ├── Firewall
+│   ├── Audio Services
+│   └── Container Services
+│
+├── 8. USER INTERFACE
+│   ├── CLI
+│   │   ├── Bash
+│   │   ├── Zsh
+│   │   ├── Fish
+│   │   ├── Dash
+│   │   └── BusyBox Shell
+│   │
+│   ├── Display Server
+│   │   ├── X.Org Server
+│   │   └── Wayland Compositor
+│   │
+│   ├── Desktop Environments
+│   │   ├── GNOME
+│   │   ├── KDE Plasma
+│   │   ├── XFCE
+│   │   ├── LXQt
+│   │   └── Cinnamon
+│   │
+│   └── Window Managers
+│       ├── i3
+│       ├── Openbox
+│       ├── Sway
+│       └── Mutter
+│
+├── 9. APPLICATION LAYER
+│   ├── Web Browsers
+│   ├── Text Editors
+│   ├── Compilers
+│   ├── Development Tools
+│   ├── Media Players
+│   ├── File Managers
+│   ├── Database Systems
+│   ├── Office Applications
+│   └── Games
+│
+└── 10. DEVELOPMENT AND ADMINISTRATION
+    ├── GCC
+    ├── Clang / LLVM
+    ├── GNU Binutils
+    ├── GDB
+    ├── Make
+    ├── CMake
+    ├── Git
+    ├── strace
+    ├── perf
+    ├── ftrace
+    ├── eBPF Tools
+    ├── iproute2
+    ├── iptables
+    ├── lsmod
+    ├── modprobe
+    └── sysctl

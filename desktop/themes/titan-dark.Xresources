@@ -1,0 +1,36 @@
+! TITAN OS Dark Titanium X11 Palette
+*background: #0d0f17
+*foreground: #e5e7eb
+*cursorColor: #06b6d4
+
+! Black
+*color0:  #181b28
+*color8:  #4b5563
+! Red
+*color1:  #ef4444
+*color9:  #f87171
+! Green
+*color2:  #10b981
+*color10: #34d399
+! Yellow
+*color3:  #f59e0b
+*color11: #fbbf24
+! Blue
+*color4:  #3b82f6
+*color12: #60a5fa
+! Magenta (TITAN Purple)
+*color5:  #7c3aed
+*color13: #a78bfa
+! Cyan (TITAN Cyan)
+*color6:  #06b6d4
+*color14: #22d3ee
+! White
+*color7:  #d1d5db
+*color15: #f9fafb
+
+Xft.dpi: 96
+Xft.antialias: 1
+Xft.hinting: 1
+Xft.hintstyle: hintlight
+xterm*faceName: Monospace
+xterm*faceSize: 11

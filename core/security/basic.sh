@@ -15,9 +15,14 @@ sec_firewall() {
 }
 
 sec_listening() {  # listening TCP/UDP sockets or "unavailable"
-  if have_cmd ss && ss -tuln >/dev/null 2>&1; then ss -tuln
-  elif have_cmd netstat && netstat -tuln >/dev/null 2>&1; then netstat -tuln
-  else echo unavailable; fi
+  local out t
+  for t in ss netstat; do
+    have_cmd "$t" || continue
+    if out=$("$t" -tuln 2>&1) && ! printf '%s' "$out" | grep -qiE 'netlink|permission denied|not permitted'; then
+      printf '%s\n' "$out"; return 0
+    fi
+  done
+  echo unavailable
 }
 
 sec_ssh_perms() {  # prints problems only

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034
 # Path: core/battery/battery.sh  (sourced; needs core/lib/common.sh)
 # battery_read sets BAT_PCT BAT_STATUS BAT_TEMP BAT_SRC. Returns 1 if no source works.
 

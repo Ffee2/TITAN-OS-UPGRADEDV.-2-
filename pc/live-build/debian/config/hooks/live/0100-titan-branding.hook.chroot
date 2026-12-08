@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Path: pc/live-build/debian/config/hooks/live/0100-titan-branding.hook.chroot
+# Executed inside the Debian live-build chroot during ISO creation.
+set -euo pipefail
+
+if [ -d /opt/titan-os-src ]; then
+    mkdir -p /opt/titan-os
+    cp -a /opt/titan-os-src/. /opt/titan-os/
+    rm -rf /opt/titan-os-src
+
+    if command -v clang >/dev/null 2>&1 || command -v gcc >/dev/null 2>&1; then
+        make -C /opt/titan-os CC="$(command -v clang || command -v gcc)"
+    fi
+
+    chmod +x /opt/titan-os/ti/bin/ti /opt/titan-os/ti/bin/ti-apt \
+             /opt/titan-os/ti/backend/pacman-cli.sh /opt/titan-os/titan/bin/titan \
+             /opt/titan-os/titan/bin/tit /opt/titan-os/desktop/settings/titan-session
+    ln -sf /opt/titan-os/titan/bin/titan /usr/local/bin/titan
+    ln -sf /opt/titan-os/titan/bin/tit /usr/local/bin/tit
+    ln -sf /opt/titan-os/ti/bin/ti /usr/local/bin/ti
+    ln -sf /opt/titan-os/desktop/settings/titan-session /usr/local/bin/titan-session
+    if [ -x /opt/titan-os/build/titan-native ]; then
+        ln -sf /opt/titan-os/build/titan-native /usr/local/bin/titan-native
+    fi
+
+    mkdir -p /usr/share/titan-os/wallpapers
+    [ -f /opt/titan-os/desktop/wallpapers/titan-os.svg ] && \
+        cp -f /opt/titan-os/desktop/wallpapers/titan-os.svg /usr/share/titan-os/wallpapers/
+
+    if command -v fastfetch >/dev/null 2>&1; then
+        mkdir -p /etc/skel/.config/fastfetch /root/.config/fastfetch
+        cp -f /opt/titan-os/fastfetch/logo.txt /etc/skel/.config/fastfetch/titan-logo.txt
+        sed -e "s|@VERSION@|0.3.0|g" -e "s|@LOGO@|\$HOME/.config/fastfetch/titan-logo.txt|g" \
+            /opt/titan-os/fastfetch/config.jsonc.in > /etc/skel/.config/fastfetch/config.jsonc
+        cp -f /etc/skel/.config/fastfetch/* /root/.config/fastfetch/
+    fi
+fi
+
+# Enable systemd services when installed in the chroot
+for svc in NetworkManager ssh dbus; do
+    systemctl enable "$svc" 2>/dev/null || true
+done
+for dm in gdm3 sddm lightdm; do
+    if systemctl list-unit-files | grep -q "^${dm}\.service"; then
+        systemctl enable "$dm" 2>/dev/null || true
+        break
+    fi
+done

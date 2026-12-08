@@ -1,11 +1,14 @@
+#define _POSIX_C_SOURCE 200809L
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "titan.h"
 
 static int get_value(const char *json, const char *key,
-                     char *output, size_t size) {
+                     char *output, size_t size)
+{
     char search[80];
-
     snprintf(search, sizeof(search), "\"%s\"", key);
 
     const char *p = strstr(json, search);
@@ -13,7 +16,6 @@ static int get_value(const char *json, const char *key,
 
     p = strchr(p, ':');
     if (!p) return 0;
-
     p++;
 
     while (*p == ' ' || *p == '\t') p++;
@@ -25,26 +27,57 @@ static int get_value(const char *json, const char *key,
 
         size_t length = (size_t)(end - p);
         if (length >= size) length = size - 1;
-
         memcpy(output, p, length);
         output[length] = '\0';
     } else {
         size_t i = 0;
-        while (*p && *p != ',' && *p != '}' &&
-               i < size - 1) {
+        while (*p && *p != ',' && *p != '}' && i < size - 1) {
             output[i++] = *p++;
         }
         output[i] = '\0';
     }
-
     return 1;
 }
 
-void show_battery(void) {
+static int show_linux_sysfs_battery(void)
+{
+    const char *candidates[] = {
+        "/sys/class/power_supply/BAT0",
+        "/sys/class/power_supply/BAT1",
+        "/sys/class/power_supply/battery"
+    };
+    char cap[32], status[64];
+
+    for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); i++) {
+        char cap_path[128], status_path[128];
+        snprintf(cap_path, sizeof(cap_path), "%s/capacity", candidates[i]);
+        snprintf(status_path, sizeof(status_path), "%s/status", candidates[i]);
+        if (titan_read_line_file(cap_path, cap, sizeof(cap))) {
+            if (!titan_read_line_file(status_path, status, sizeof(status)))
+                snprintf(status, sizeof(status), "Unknown");
+            printf("Battery level : %s%%\n", cap);
+            printf("Status        : %s\n", status);
+            printf("Source        : %s\n", candidates[i]);
+            printf("===========================================\n");
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void show_battery(void)
+{
+    titan_heading("BATTERY ENGINE");
+
+    if (show_linux_sysfs_battery())
+        return;
+
+    if (!titan_cmd_exists("termux-battery-status")) {
+        printf("Battery data unavailable (no sysfs battery or termux-battery-status).\n");
+        return;
+    }
+
     FILE *fp = popen("termux-battery-status", "r");
-
-    printf("\n========== TITAN BATTERY MONITOR ==========\n");
-
     if (!fp) {
         printf("Android battery API unavailable.\n");
         return;
@@ -52,19 +85,15 @@ void show_battery(void) {
 
     char json[4096] = {0};
     char line[256];
-
     while (fgets(line, sizeof(line), fp)) {
         size_t used = strlen(json);
         size_t available = sizeof(json) - used - 1;
-
         if (available == 0) break;
-
         strncat(json, line, available);
     }
 
     int result = pclose(fp);
-
-    if (result != 0 || strlen(json) == 0) {
+    if (result != 0 || json[0] == '\0') {
         printf("Battery data unavailable.\n");
         return;
     }
@@ -95,6 +124,5 @@ void show_battery(void) {
     printf("Power source  : %s\n", plugged);
     printf("Technology    : %s\n", technology);
     printf("Cycle count   : %s\n", cycle);
-
     printf("===========================================\n");
 }

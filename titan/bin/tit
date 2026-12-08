@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Path: titan/bin/tit  -  TITAN OS starting command
+# Starts the TITAN OS environment (or forwards commands to `titan`).
+set -euo pipefail
+
+TIT_SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+TITAN_ROOT="${TITAN_ROOT:-$(cd "$(dirname "$TIT_SELF")/../.." && pwd)}"
+export TITAN_ROOT
+# shellcheck disable=SC1091
+. "$TITAN_ROOT/core/lib/common.sh"
+
+tit_usage() {
+  cat <<USAGE
+tit - TITAN OS starting command (v$TITAN_VERSION)
+
+Usage:
+  tit                        Start TITAN OS (enters PRoot Debian environment on Termux)
+  tit gui [DESKTOP|stop|status]  Start/manage TITAN OS graphical desktop (noVNC / VNC / X11)
+  tit <command> [args]       Run any 'titan' command (info, desktop, components, iso, ...)
+  tit --help                 Show this help
+USAGE
+}
+
+if [ $# -eq 0 ]; then
+  if titan_is_termux && ! titan_is_proot; then
+    if ! have_cmd proot-distro; then
+      die "proot-distro is not installed in Termux"
+    fi
+    container_dir="${PREFIX:-/data/data/com.termux/files/usr}/var/lib/proot-distro/containers/titan"
+    if [ ! -d "$container_dir/rootfs" ]; then
+      log_info "Initializing TITAN OS PRoot environment..."
+      bash "$TITAN_ROOT/android/setup.sh" --desktop xfce --no-desktop
+    fi
+    exec proot-distro login --shared-tmp --isolated titan
+  else
+    cfg="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config.jsonc"
+    if have_cmd fastfetch && [ -r "$cfg" ]; then
+      fastfetch --config "$cfg"
+    fi
+    exec "$TITAN_ROOT/titan/bin/titan" info
+  fi
+fi
+
+case "$1" in
+  -h|--help)
+    tit_usage
+    ;;
+  gui)
+    shift
+    case "${1:-}" in
+      start|stop|status)
+        sub="$1"; shift
+        exec "$TITAN_ROOT/titan/bin/titan" desktop "$sub" "$@"
+        ;;
+    esac
+    if [ $# -gt 0 ] && [[ "${1:-}" != -* ]]; then
+      de="$1"; shift
+      exec "$TITAN_ROOT/titan/bin/titan" desktop start --desktop "$de" "$@"
+    fi
+    exec "$TITAN_ROOT/titan/bin/titan" desktop start "$@"
+    ;;
+  *)
+    exec "$TITAN_ROOT/titan/bin/titan" "$@"
+    ;;
+esac

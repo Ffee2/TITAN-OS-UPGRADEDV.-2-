@@ -14,56 +14,50 @@ set -euo pipefail
 . /etc/os-release
 
 case " ${ID:-} ${ID_LIKE:-} " in
-    *" arch "*|*" archlinux "*|*" archarm "*) ;;
+    *" arch "*|*" archlinux "*|*" archarm "*|*" debian "*|*" ubuntu "*) ;;
     *)
-        echo "This installer supports Arch-based systems only."
+        echo "This installer supports Arch-based and Debian-based Linux systems."
         exit 1
         ;;
 esac
-
-[ "$(uname -m)" = "x86_64" ] || {
-    echo "This PC installer currently targets x86_64."
-    exit 1
-}
-
-command -v pacman >/dev/null 2>&1 || {
-    echo "Pacman not found."
-    exit 1
-}
-
-command -v pacman-conf >/dev/null 2>&1 || {
-    echo "pacman-conf not found."
-    exit 1
-}
-
-[ -n "$(pacman-conf --repo-list 2>/dev/null)" ] || {
-    echo "No configured Pacman repositories found."
-    exit 1
-}
 
 SOURCE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DEST="/opt/titan-os"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
-mkdir -p "$DEST"
+mkdir -p "$DEST" /usr/share/titan-os/wallpapers
 
-for item in core ti titan fastfetch terminal src Makefile; do
+for item in core ti titan fastfetch terminal src desktop pc docs Makefile README.md LICENSE; do
     [ -e "$SOURCE/$item" ] && cp -a "$SOURCE/$item" "$DEST/"
 done
 
-for command_name in ti titan; do
-    target="/usr/local/bin/$command_name"
+if command -v make >/dev/null 2>&1 && { command -v clang >/dev/null 2>&1 || command -v gcc >/dev/null 2>&1; }; then
+    make -C "$DEST" CC="$(command -v clang || command -v gcc)"
+fi
 
-    if [ -e "$target" ] || [ -L "$target" ]; then
+[ -f "$DEST/desktop/wallpapers/titan-os.svg" ] && \
+    cp -f "$DEST/desktop/wallpapers/titan-os.svg" /usr/share/titan-os/wallpapers/
+
+link_cmd() {
+    local target="$1" src="$2"
+    if [ -L "$target" ]; then
+        rm -f "$target"
+    elif [ -e "$target" ]; then
         mv "$target" "$target.backup.$STAMP"
     fi
+    ln -s "$src" "$target"
+}
 
-    ln -s "$DEST/$command_name/bin/$command_name" "$target"
-done
+link_cmd "/usr/local/bin/ti" "$DEST/ti/bin/ti"
+link_cmd "/usr/local/bin/titan" "$DEST/titan/bin/titan"
+link_cmd "/usr/local/bin/tit" "$DEST/titan/bin/tit"
+[ -x "$DEST/build/titan-native" ] && link_cmd "/usr/local/bin/titan-native" "$DEST/build/titan-native"
+link_cmd "/usr/local/bin/titan-session" "$DEST/desktop/settings/titan-session"
 
-chmod +x "$DEST/ti/bin/ti" "$DEST/ti/bin/ti-apt"
-chmod +x "$DEST/ti/backend/pacman-cli.sh" "$DEST/titan/bin/titan"
+chmod +x "$DEST/ti/bin/ti" "$DEST/ti/bin/ti-apt" \
+         "$DEST/ti/backend/pacman-cli.sh" "$DEST/titan/bin/titan" "$DEST/titan/bin/tit" \
+         "$DEST/desktop/settings/titan-session" "$DEST/pc/build-iso.sh"
 
 echo "TITAN PC command installation completed."
 echo "Installation: $DEST"
-echo "This installs TITAN tools on Arch; it does not partition disks or install a complete OS."
+echo "Use 'sudo bash $DEST/pc/build-iso.sh --help' to stage or build a bootable TITAN OS Live ISO."
